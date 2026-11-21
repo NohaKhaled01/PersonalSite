@@ -185,4 +185,4 @@ I attempted the automation using a Flex Consumption plan Azure Function and an A
 
 ## See the code
 
-[View the public rebuild on GitHub](https://github.com/NohaKhaled01/EngineeringSimulationDataWarehouse_Azure_MySql)
+[View the code on GitHub](https://github.com/NohaKhaled01/EngineeringSimulationDataWarehouse_Azure_MySql)

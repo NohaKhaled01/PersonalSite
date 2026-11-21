@@ -90,7 +90,7 @@ To avoid flowline duplications, I extracted metadata describing the flowlines an
 
 When the firm shut down, eight of the ten tables were complete and operational; two, *flowline_data* and *parts_results*, were still under development.
 
-After the closure, I chose not to finish those two tables. Instead, I migrated the database into Azure, built a dbt layer to make the database more accessible and useable for the team and management, and made a failed attempt to automate the ingestion process. Read about it [here](/work/case-engineering-azure).
+After the closure, I chose not to finish those two tables. Instead, I migrated the database into Azure, built a dbt layer to make the database more accessible and useable for the team and management, and made an attempt to automate the ingestion process. Read about it [here](/work/case-engineering-azure).
 
 ## See the code
 
