@@ -1,7 +1,7 @@
 ---
 title: Olist E-commerce - Part II, Orchestrated Pipeline (Prefect & Snowflake)
 description: An orchestrated pipeline using the Brazilian Olist dataset, using Snowflake as the data warehouse, and Prefect as the orchestration tool.
-tags: ["Snowflake", "dbt", "Python", "Prefect", "ELT"]
+tags: ["Snowflake", "dbt Core", "Python", "Prefect", "ELT"]
 order: 3
 ---
 
@@ -151,7 +151,7 @@ I used Prefect Automations to trigger the transformation deployment automaticall
 
 I went back and forth in a few areas. At the beginning I wrote the whole code as one single script, then broke it into multiple tasks, then into two scripts instead of one. I also ran dbt initially using *subprocess*, but that treated the whole dbt flow as a blackbox so I upgraded to *prefect-dbt* to be able to see the flow details. And towards the end, I attempted to use Docker to create an image for the pipeline. I did, but I felt unable to understand and explain it clearly, so I dropped it from this case study for now. 
 
-This back-and-forth was helpful: it introduced me to multiple libraries and ways to solve the same problem.
+This back-and-forth was helpful: it introduced me to multiple options and ways to solving the problems I faced.
 
 ## What I'd Do Differently
 
