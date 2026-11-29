@@ -156,7 +156,7 @@ This back-and-forth was helpful: it introduced me to multiple options and ways t
 ## What I'd Do Differently
 
 1. Break the transformation script into multiple scripts and add more specific error messages where possible, to make debugging easier.
-2. Avoid re-uploading unchanged CSVs through custom caching in the ingestion script.
+2. Avoid re-uploading unchanged CSVs through custom caching in the ingestion script, to speed up the ingestion process.
 
 ## See the code
 
