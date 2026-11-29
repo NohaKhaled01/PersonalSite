@@ -2,7 +2,7 @@
 title: Olist E-commerce Analytics (dbt)
 description: A 9-table MySQL model of 99K+ orders, rebuilt in dbt Core + DuckDB as a proper star schema — including fixing a grain error that had inflated customer-retention figures.
 tags: ["dbt", "DuckDB", "MySQL", "Power BI"]
-order: 3
+order: 4
 ---
 # Olist E-commerce Analytics (dbt)
 
@@ -216,13 +216,13 @@ Phase 2 (dbt + DuckDB) introduced a lot of structure and reliability to the data
 
 2. Cross-check calculated Power BI measures against queries in SQL as a double-check step. A two-minute sanity check on the number of distinct unique customer IDs could have caught the retention mistake.
 
-<!-- ## Where it is now
+ ## Where it is now
 
-Write about the third sequel .. snowflake + prefect .. when it is done
+ After finishing this project, I borrowed the dbt model and used it to build an orchestrated ELT pipeline, where I used Prefect for the orchestration, and Snowflake as the data warehouse. Read the case study [here](https://nohakhaled.com/work/case-olist-prefect-dbt-snowflake)
 
--->
 
 ## See the code
 
-- [View the original MySQL analysis on Github](https://github.com/NohaKhaled01/Olist_DataSet), 
-- [View the dbt rebuild on Github](https://github.com/NohaKhaled01/Olist_Dataset-dbtProject)
+- [View the original MySQL analysis on GitHub](https://github.com/NohaKhaled01/Olist_DataSet)
+- [View the dbt rebuild on GitHub](https://github.com/NohaKhaled01/Olist_Dataset-dbtProject)
+- [View the orchestrated ELT pipeline project](https://nohakhaled.com/work/case-olist-prefect-dbt-snowflake)
