@@ -1,7 +1,7 @@
 ---
 title: Olist E-commerce - Part II, Orchestrated Pipeline (Prefect & Snowflake)
 description: An orchestrated pipeline using the Brazilian Olist dataset, using Snowflake as the data warehouse, and Prefect as the orchestration tool.
-tags: ["Snowflake", "dbt Core", "Python", "Prefect", "ELT"]
+tags: ["Snowflake", "dbt Core", "Python", "Prefect", "ELT", "PowerBI"]
 order: 3
 ---
 
@@ -11,14 +11,14 @@ order: 3
 
 - Built a Prefect-orchestrated pipeline that ingests CSVs into Snowflake and triggers dbt transformations on completion.
 - Set up Snowflake with a dedicated warehouse, database, schemas, role, and user scoped to the pipeline.
-- Reused an existing dbt model from a previous project, porting it from DuckDB to Snowflake.
+- Imported Snowflake's data into PowerBI, and built a overview dashboard.
 
-*Personal Project · 2026 · Snowflake, Prefect, dbt Core, Python*
+*Personal Project · 2026 · Snowflake, Prefect, dbt Core, Python, PowerBI*
 
 
 ## The Problem: An end-to-end, self-updating pipeline that feeds a BI tool
 
-In this project, I wanted to simulate being — or having — a stakeholder who wants to see how their business is doing on fixed intervals. Each day, orders get placed, cancelled, paid for, and delivered. The main requirement was a pipeline that updates a dashboard with the required metrics without human input. I used the Olist dataset again, to continue building on my previous work and completely focus on this project's scope.
+In this project, I wanted to simulate being — or having — a stakeholder who wants to see how their business is doing on fixed intervals. Each day, orders get placed, cancelled, paid for, and delivered. The main requirement was a pipeline that updates a dashboard with the required metrics without human input. I used the Olist dataset again to continue building on my previous work.
 
 I imagined the whole workflow as a series of boxes, each responsible for a part of the flow and passing data to the next:
 
@@ -32,15 +32,13 @@ I imagined the whole workflow as a series of boxes, each responsible for a part 
 
 This project focuses on <u>Box 2</u>. 
 
-In a [previous project](https://nohakhaled.com/work/case-olist-dbt/), I had already partially worked on part of Box 2: transforming the data with dbt. In that same project, I also analyzed the data in MySQL and built a PowerBI report (Box 3). This project builds on that; borrowing both my knowledge of the data and the dbt model.
+In a [previous project](https://nohakhaled.com/work/case-olist-dbt/), I had already partially worked on part of Box 2: transforming the data with dbt. In that same project, I also analyzed the data in MySQL and built a PowerBI report (Box 3). This project builds on that previous work; borrowing both my knowledge of the data and the dbt model.
 
 ## My Role & Constraints
 
-I started the project right at Box 2, processing the data for analysis. In a real-life scenario, data would be pulled on a schedule or intervals from a specific source, like a data lake, a warehouse, or an API. For this project, I bypassed that step and worked with the CSV files directly. I also did not load the data into PowerBI or build a new dashboard. I had already built a report in the earlier project, and I decided that as long as the data was in the shape the dashboard needs and PowerBI could connect to Snowflake, the project's goals were met.
+I started the project right at Box 2, processing the data for analysis. In a real-life scenario, data would be pulled on a schedule or intervals from a specific source, like a data lake, a warehouse, or an API. For this project, I bypassed that step and worked with the CSV files directly. At the end, I imported the data from Snowflake, and built a sample review dashboard in PowerBI.
 
-Looking back, I probably missed a few learning opportunities that I'll need to revisit, such as handling Snowflake's MFA in PowerBI, or building a heavy dashboard and dealing with lag and slow refreshes.
-
-I set up the warehouse, database and schemas inside Snowflake, then I had to pause and properly learn Prefect before continuing. I documented the learning phases I went through in [this GitHub repo](https://github.com/NohaKhaled01/LearningPrefect).
+I set up the warehouse, database and schemas inside Snowflake, then I had to pause and learn properly Prefect before continuing. I documented the learning phases I went through in [this GitHub repo](https://github.com/NohaKhaled01/LearningPrefect).
 
 
 ## How I Built It: Approach & Key Decisions
@@ -147,11 +145,21 @@ I used Prefect Automations to trigger the transformation deployment automaticall
 
 ![Figure 2: Automating the transformation deployment](../../../public/images/olist-prefect-automation.png)
 
+### Building a PowerBI Dashboard
+
+Inside PowerBI, I reused the same private-public key configuration used earlier in Prefect, to connect PowerBI to the warehouse on Snowflake. I then imported the data, configured the relationships between the tables, and built a simple dashboard that can be refreshed daily to updates the data and metrics.
+
+![Figure 3: Relationships between imported tables in PowerBI](../../../public/images/olist-snowflake-powerbi-tables.png)
+
+![Figure 4: Sample dashboard in PowerBI, updated daily on refresh](../../../public/images/olist-snowflake-powerbi.png)
+
 ## What Changed; What I Learnt
 
-I went back and forth in a few areas. At the beginning I wrote the whole code as one single script, then broke it into multiple tasks, then into two scripts instead of one. I also ran dbt initially using *subprocess*, but that treated the whole dbt flow as a blackbox so I upgraded to *prefect-dbt* to be able to see the flow details. And towards the end, I attempted to use Docker to create an image for the pipeline. I did, but I felt unable to understand and explain it clearly, so I dropped it from this case study for now. 
+I went back and forth in a few areas. At the beginning I wrote the whole Prefect code as one single script, then broke it into multiple tasks, then into two scripts instead of one. I also ran dbt initially using *subprocess*, but that treated the whole dbt flow as a blackbox so I upgraded to *prefect-dbt* to be able to see the flow details. And towards the end, I attempted to use Docker to create an image for the pipeline. I did, but I felt unable to understand and explain it clearly, so I dropped it from this case study for now. 
 
-This back-and-forth was helpful: it introduced me to multiple options and ways to solving the problems I faced.
+The pipeline as it is still needs manual triggering. If I want to completely automate the whole pipeline, I would do the following: Add a schedule block in prefect.yaml, to run the deployments at specific times each day. And to be independent of my laptop, I would migrate to Prefect Cloud, or use another cloud platform with my current setup (the docker image probably). I would also use PowerBI services if I wanted to automate the dashboard refreshes. 
+
+Overall, the back-and-forth to solve the issues I faced, and the upgrading of each step after it was done, was useful and helpful.
 
 ## What I'd Do Differently
 
