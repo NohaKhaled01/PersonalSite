@@ -1,0 +1,1 @@
+{"name":"prerender","compatibilityDate":"2026-12-16","compatibilityFlags":["global_fetch_strictly_public","nodejs_als"],"observability":{"enabled":true},"env":{"SESSION":{"type":"kv"},"IMAGES":{"type":"images"}},"manifest":{"type":"partial","mainModule":"prerender-entry.4srJfBRp.mjs","modules":{}}}

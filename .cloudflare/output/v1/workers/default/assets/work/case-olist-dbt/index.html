@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.m3Sw6y8y.js"></script><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Olist E-commerce Analytics (dbt) — Noha Khaled</title><!-- Logo --><link rel="icon" type="image/svg+xml" href="/favicon.svg"><!-- Theme Script (Must be in head to prevent flash of unstyled content) --><script>
+      const getTheme = () => {
+        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+          return localStorage.getItem('theme');
+        }
+        if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+          return 'light';
+        }
+        return 'light';
+      };
+
+      const applyTheme = (theme) => {
+        if (theme === 'light') {
+          document.documentElement.classList.add('light');
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+          document.documentElement.classList.remove('light');
+        }
+      };
+
+      // 1. Apply theme immediately on initial load to prevent flash
+      applyTheme(getTheme());
+
+      // 2. Apply theme again every time a new page is loaded via ClientRouter
+      document.addEventListener('astro:page-load', () => {
+        applyTheme(getTheme());
+      });
+    </script><!-- SEO Meta Tags --><meta name="description" content="A 9-table MySQL model of 99K+ orders, rebuilt in dbt Core + DuckDB as a proper star schema — including fixing a grain error that had inflated customer-retention figures."><link rel="canonical" href="https://nohakhaled.com/work/case-olist-dbt/"><!-- Open Graph (Social Media) --><meta property="og:title" content="Olist E-commerce Analytics (dbt) — Noha Khaled"><meta property="og:description" content="A 9-table MySQL model of 99K+ orders, rebuilt in dbt Core + DuckDB as a proper star schema — including fixing a grain error that had inflated customer-retention figures."><meta property="og:type" content="website"><meta property="og:site_name" content="Noha Khaled"><meta property="og:url" content="https://nohakhaled.com/work/case-olist-dbt/"><meta property="og:image" content="https://nohakhaled.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet"><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Olist E-commerce Analytics (dbt) — Noha Khaled"><meta name="twitter:description" content="A 9-table MySQL model of 99K+ orders, rebuilt in dbt Core + DuckDB as a proper star schema — including fixing a grain error that had inflated customer-retention figures."><meta name="twitter:image" content="https://nohakhaled.com/og-image.png"><link rel="stylesheet" href="/_astro/Layout.41WH-rWV.css"><style>.toc-link[data-astro-cid-pznzci7v].active{font-weight:500;color:var(--color-accent)!important;border-left-color:var(--color-accent)!important}
+</style></head><body class="bg-base text-onyx font-sans antialiased min-h-screen flex flex-col"><header class="sticky top-0 z-50 bg-base/80 backdrop-blur-md border-b border-border"><div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between"><!-- Logo / Name --><a href="/" class="font-display font-bold text-xl tracking-tight text-onyx hover:text-accent transition-colors">Noha Khaled</a><!-- Desktop Navigation --><nav class="hidden md:flex items-center gap-6"><a href="/work" class="text-sm font-medium transition-colors text-accent">Work</a><a href="/about" class="text-sm font-medium transition-colors text-dim hover:text-accent">About</a><a href="/contact" class="text-sm font-medium transition-colors text-dim hover:text-accent">Contact</a><!-- Theme Toggle Button --><button id="theme-toggle" aria-label="Toggle theme" class="p-2 text-dim hover:text-onyx transition-colors rounded-full hover:bg-surface"><svg id="theme-toggle-light-icon" class="hidden w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg><svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><!-- Desktop Resume Button --><a href="/Noha Khaled Resume.pdf" target="_blank" rel="noopener noreferrer" class="text-sm font-medium px-4 py-2 border border-border 
+      rounded-md text-onyx hover:border-accent hover:text-accent transition-colors duration-200 flex items-center gap-1.5">Resume<svg class="text-current" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a></nav><!-- Mobile Menu Button & Theme Toggle --><div class="md:hidden flex items-center gap-2"><button id="mobile-theme-toggle" aria-label="Toggle theme" class="p-2 text-dim hover:text-onyx transition-colors rounded-full"><svg id="mobile-theme-light-icon" class="hidden w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg><svg id="mobile-theme-dark-icon" class="hidden w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><!-- Hamburger Button --><button id="mobile-menu-btn" class="text-onyx p-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button></div></div><!-- Mobile Dropdown Menu --><div id="mobile-menu" class="hidden md:hidden bg-surface border-b border-border absolute top-16 left-0 w-full shadow-lg"><nav class="flex flex-col px-6 py-4 space-y-4"><a href="/work" class="text-base font-medium text-onyx hover:text-accent transition-colors">Work</a><a href="/about" class="text-base font-medium text-onyx hover:text-accent transition-colors">About</a><a href="/contact" class="text-base font-medium text-onyx hover:text-accent transition-colors">Contact</a><!-- Mobile Resume Button --><a href="/Noha Khaled Resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 text-sm font-medium px-4 py-2 border border-border rounded-md text-onyx hover:border-accent hover:text-accent transition-colors">Resume<svg class="text-onyx" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a></nav></div></header><script type="module">document.addEventListener(`astro:page-load`,()=>{let e=document.getElementById(`theme-toggle`),t=document.getElementById(`mobile-theme-toggle`),n=document.getElementById(`theme-toggle-light-icon`),r=document.getElementById(`theme-toggle-dark-icon`),i=document.getElementById(`mobile-theme-light-icon`),a=document.getElementById(`mobile-theme-dark-icon`),o=e=>{e?(n?.classList.remove(`hidden`),r?.classList.add(`hidden`),i?.classList.remove(`hidden`),a?.classList.add(`hidden`)):(r?.classList.remove(`hidden`),n?.classList.add(`hidden`),a?.classList.remove(`hidden`),i?.classList.add(`hidden`))};o(document.documentElement.classList.contains(`light`));let s=()=>{let e=document.documentElement.classList.contains(`light`)?`dark`:`light`;localStorage.setItem(`theme`,e),e===`light`?(document.documentElement.classList.add(`light`),document.documentElement.classList.remove(`dark`)):(document.documentElement.classList.add(`dark`),document.documentElement.classList.remove(`light`)),o(e===`light`)};e?.addEventListener(`click`,s),t?.addEventListener(`click`,s);let c=document.getElementById(`mobile-menu-btn`),l=document.getElementById(`mobile-menu`);c?.addEventListener(`click`,()=>{l?.classList.toggle(`hidden`)})});</script><main class="flex-grow max-w-6xl mx-auto w-full px-6 pt-16 pb-20"><div class="max-w-7xl mx-auto flex gap-16 relative items-start" data-astro-cid-pznzci7v><!-- Main Article Column --><article class="flex-1 max-w-3xl min-w-0" data-astro-cid-pznzci7v><!-- Back Button --><a href="/work" class="inline-flex items-center gap-2 font-mono text-sm text-dim hover:text-accent transition-colors mb-12" data-astro-cid-pznzci7v><span data-astro-cid-pznzci7v>←</span> Back to work</a><!-- Article Header --><header class="mb-12 border-b border-border pb-8" data-astro-cid-pznzci7v><h1 class="text-4xl md:text-5xl font-display font-bold tracking-tight text-onyx leading-tight" data-astro-cid-pznzci7v>Olist E-commerce Analytics (dbt)</h1><!-- 2. Add reading time to the metadata row --><div class="mt-6 flex flex-wrap gap-2" data-astro-cid-pznzci7v><!-- Tags --><span class="font-mono text-xs px-2.5 py-1 rounded bg-surface border border-border text-dim" data-astro-cid-pznzci7v>dbt Core</span><span class="font-mono text-xs px-2.5 py-1 rounded bg-surface border border-border text-dim" data-astro-cid-pznzci7v>DuckDB</span><span class="font-mono text-xs px-2.5 py-1 rounded bg-surface border border-border text-dim" data-astro-cid-pznzci7v>MySQL</span><span class="font-mono text-xs px-2.5 py-1 rounded bg-surface border border-border text-dim" data-astro-cid-pznzci7v>Power BI</span><!-- Reading Time --><span class="font-mono text-xs text-dim flex items-center gap-1.5 ml-2" data-astro-cid-pznzci7v><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-pznzci7v><circle cx="12" cy="12" r="10" data-astro-cid-pznzci7v></circle><polyline points="12 6 12 12 16 14" data-astro-cid-pznzci7v></polyline></svg>10 min read</span></div></header><!-- The Markdown Content --><div class="markdown-content" data-astro-cid-pznzci7v><h1 id="olist-e-commerce-analytics-dbt">Olist E-commerce Analytics (dbt)</h1>
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li>Modelled the Olist Brazilian e-commerce dataset (99K+ orders) as a 9-table relational MySQL database and ran end-to-end SQL analysis across payments, delivery, pricing, and reviews.</li>
+<li>Rebuilt the pipeline in dbt Core + DuckDB as a full star schema (facts &#x26; dimensions, staging → intermediate → marts).</li>
+<li>The rebuild caught a grain error in the original model that had inflated customer retention to 6% when the correct figure was 3%.</li>
+</ul>
+<p><em>Personal project · 2026 · MySQL, dbt Core, DuckDB, Power BI · Public</em></p>
+<h2 id="the-problem-navigating-big-data-using-new-tools">The Problem: Navigating big data using new tools</h2>
+<p>Olist is a Brazilian e-commerce marketplace that connects small retailers to major sales channels. Their public dataset consists of 9 relational tables covering orders, customers, sellers, products, payments, reviews, and geolocation. I picked this dataset because I wanted to see whether I could find sense in foreign data of that size.</p>
+<p>I also had the goal of learning how to build informative Power BI reports, how to build dbt layers, and gaining an understanding of how these tools work together in a professional setting.</p>
+<figure class="rehype-figure"><img alt="Figure 1: Original dataset design and relations between tables" loading="lazy" decoding="async" width="2486" height="1496" src="/_astro/olist-schema.Cq6sNZPn_Z1tatSX.webp"><figcaption>Figure 1: Original dataset design and relations between tables</figcaption></figure>
+<h2 id="my-role--constraints">My Role &#x26; Constraints</h2>
+<p>I carried out phase 1 from start to finish, then phase 2. For the first phase, I chose to use Power BI along with MySQL. I was familiar with MySQL, and wanted to focus on the data and on PowerBI.</p>
+<p>During the second phase, I rebuilt a transformation and semantic layer using dbt and DuckDB. I wanted to focus on building the semantic layer and understanding dbt, and I picked DuckDB as it had the lowest learning curve and could be set up and managed easily on my own laptop.</p>
+<h2 id="approach--key-decisions">Approach &#x26; Key Decisions</h2>
+<h3 id="phase-1-mysql--power-bi">Phase 1: MySQL + Power BI</h3>
+<p><strong>Exploring the data &#x26; Narrowing the analysis scope</strong></p>
+<p>I began by exploring the dataset to understand each table’s shape, content, and role in the schema, producing a list of observations, key numbers, and potential insights.</p>
+<p>To avoid going down low-value rabbit holes or pursuing questions the data cannot answer, I then narrowed the analysis scope by using statistical exploration to identify data constraints and issues and to cross out unanswerable questions (e.g. questions about rare cases such as orders of 500 USD or more when the dataset contains too few such orders to support a reliable answer).</p>
+<p><strong>Final list of questions</strong></p>
+<p>By the end of the exploration stage, I had decided on a set of questions that held my interest:</p>
+<ol>
+<li>Payment Analysis:
+<ul>
+<li>Frequency of each payment type</li>
+<li>Credit card installment distribution vs. order value</li>
+<li>Payment combinations for split orders</li>
+<li>Does approval time change with payment method?</li>
+</ul>
+</li>
+<li>Products Analysis:
+<ul>
+<li>Which product categories have the highest demand?</li>
+<li>Which categories have the highest and lowest review scores?</li>
+<li>Seasonal price patterns for high-frequency products</li>
+</ul>
+</li>
+<li>Customer Behavior Analysis:
+<ul>
+<li>Customer retention rate and repeat purchase frequency</li>
+<li>Delivery time vs. review score</li>
+<li>Does unhappiness drive longer written reviews?</li>
+</ul>
+</li>
+</ol>
+<p><strong>MySQL to Power BI</strong></p>
+<p>I performed basic cleaning operations inside MySQL: fixing column names, correcting column types and formats, and nulling empty fields. I also stayed inside MySQL during the exploration stages.</p>
+<p>When I started the analysis part, I began categorizing the questions into ones that could be answered directly in Power BI (no prior joining or operations needed in MySQL) and questions that were too complicated to handle directly inside Power BI. My goals here were to do most of the work in MySQL to keep it documented and clear, and to have a plan for what I was going to do in Power BI before I went there.</p>
+<p>For complicated questions, I created views inside MySQL then imported them to PowerBI. I also made sure the views contained columns that could be used to connect them to the rest of the tables in Power BI, to avoid having orphaned tables.</p>
+<h3 id="phase-2-dbt-core--duckdb">Phase 2: dbt Core + DuckDB</h3>
+<p>I gained a lot of appreciation for dbt once I started using it. The way the SQL files are written, the documentation, and the ability to trace changes back to their root cause was astounding. A lot of that load was previously done manually in MySQL.</p>
+<p><strong>dbt to DuckDB: Ingestion and Staging</strong></p>
+<p>I configured dbt’s connection to DuckDB, ingested the raw tables into a raw schema in DuckDB, then started building the staging layer. The staging layer carried out all the cleaning previously done in MySQL. It also carried out generic testing: unique for PK columns, not null, relationships, accepted values and ranges, as well as composite key uniqueness in the staging layer.</p>
+<p>One table, <em>product_category_name_translation</em>, had some categories missing. I added them manually, then imported the file as a seed file.</p>
+<p>Each raw table got its cleaned, ready-staged model, ready for analysis. Because I had already done this analysis in MySQL in the previous phase, I had an understanding of what I needed to carry out and what cleaning and testing I needed to do.</p>
+<p><strong>Marts</strong></p>
+<p>During the first phase, I maintained the original relations between the tables (Figure 1). In this phase, I went one step deeper and built the star schema inside the marts layer. I split the data into fact and dimension tables.</p>
+<!-- The dimension tables were made to be fully descriptive of their dimension. For example, products could be described with their categories; so products and product categories were joined. Customers and sellers had geolocations; so each was joined to the geolocations table. -->
+<p>I also created an additional date dimension table that spanned the dataset’s date ranges. It acted as an anchor for evaluating any time analysis.</p>
+<p>It was during this marts stage that I gained a deeper understanding of table grains, of how joins work, and how to correctly perform them to avoid inflating or over-expanding the tables.</p>
+<p>The following table details the final dimensions and facts tables:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Dimensions</th><th align="left">Facts</th></tr></thead><tbody><tr><td align="left">dim_products (products + category translation)</td><td align="left">fct_order_items (grain: one line item — the core sales fact)</td></tr><tr><td align="left">dim_customers (customers + geolocation per zip)</td><td align="left">fct_orders (grain: one order)</td></tr><tr><td align="left">dim_sellers (sellers + geolocation per zip)</td><td align="left">fct_reviews (grain: one review per order)</td></tr><tr><td align="left">dim_date (generated calendar, 2016–2018)</td><td align="left"></td></tr></tbody></table>
+<figure class="rehype-figure"><img alt="Figure 2: Lineage Graph from Phase 2, from raw data to marts" loading="lazy" decoding="async" width="2470" height="1177" src="/_astro/olist-dbt-lineage-graph._2E2V3he_GPgP3.webp"><figcaption>Figure 2: Lineage Graph from Phase 2, from raw data to marts</figcaption></figure>
+<h3 id="customer-retention-how-dbt-caught-a-grain-error">Customer Retention: how dbt caught a grain error</h3>
+<p><strong>The original query and what it did:</strong></p>
+<p>To calculate customer retention, I had created a view in phase 1 inside MySQL to join the customers table to the orders table, and count the number of times the same customer placed an order using the window function COUNT() OVER(), counting customer’s unique ID:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="sql"><code><span class="line"><span style="color:#F97583">CREATE</span><span style="color:#F97583"> VIEW</span><span style="color:#B392F0"> customer_retention</span><span style="color:#F97583"> AS</span></span>
+<span class="line"><span style="color:#F97583">SELECT</span><span style="color:#E1E4E8"> </span></span>
+<span class="line"><span style="color:#79B8FF">    o</span><span style="color:#E1E4E8">.</span><span style="color:#79B8FF">order_id</span><span style="color:#E1E4E8">, </span></span>
+<span class="line"><span style="color:#79B8FF">    c</span><span style="color:#E1E4E8">.</span><span style="color:#79B8FF">customer_unique_id</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    COUNT</span><span style="color:#E1E4E8">(customer_unique_id) </span><span style="color:#F97583">OVER</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">PARTITION</span><span style="color:#F97583"> BY</span><span style="color:#E1E4E8"> customer_unique_id) </span><span style="color:#F97583">as</span><span style="color:#E1E4E8"> id_repetitions</span></span>
+<span class="line"><span style="color:#F97583">FROM</span><span style="color:#E1E4E8"> orders </span><span style="color:#F97583">as</span><span style="color:#E1E4E8"> o</span></span>
+<span class="line"><span style="color:#F97583">JOIN</span><span style="color:#E1E4E8"> customers </span><span style="color:#F97583">as</span><span style="color:#E1E4E8"> c</span></span>
+<span class="line"><span style="color:#F97583">    ON</span><span style="color:#79B8FF"> o</span><span style="color:#E1E4E8">.</span><span style="color:#79B8FF">customer_id</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> c</span><span style="color:#E1E4E8">.</span><span style="color:#79B8FF">customer_id</span><span style="color:#E1E4E8">;</span></span></code></pre>
+<p>Then inside Power BI, I created a measure to calculate customer retention by counting the number of IDs that were repeated more than once and dividing it by the total number of IDs:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="dax"><code><span class="line"><span style="color:#79B8FF">more_than_once</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> </span></span>
+<span class="line"><span style="color:#79B8FF">DIVIDE</span><span style="color:#E1E4E8">(</span></span>
+<span class="line"><span style="color:#79B8FF">    CALCULATE</span><span style="color:#E1E4E8">(</span></span>
+<span class="line"><span style="color:#79B8FF">        COUNTROWS</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">'olist customer_retention'</span><span style="color:#E1E4E8">),</span></span>
+<span class="line"><span style="color:#79B8FF">        'olist customer_retention'[id_repetitions]</span><span style="color:#F97583"> ></span><span style="color:#79B8FF"> 1</span></span>
+<span class="line"><span style="color:#E1E4E8">    ),</span></span>
+<span class="line"><span style="color:#79B8FF">    COUNTROWS</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">'olist customer_retention'</span><span style="color:#E1E4E8">),</span></span>
+<span class="line"><span style="color:#79B8FF">    0</span></span>
+<span class="line"><span style="color:#E1E4E8">)</span></span></code></pre>
+<p><strong>What went wrong:</strong></p>
+<p>What this failed to do was group the customer IDs before counting them in PowerBI, inflating the count (customer IDs with 5 orders had 5 records, one for each order, and got counted 5 times. 10 order customers got counted 10 times, and so on). The final reported customer retention was 6%.</p>
+<p><strong>dbt’s correction</strong></p>
+<p>Inside dbt, in the aggregate calculation, I grouped the customer IDs before counting them, and the customer retention came out as 3%:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="sql"><code><span class="line"><span style="color:#F97583">WITH</span><span style="color:#E1E4E8"> customer_orders </span><span style="color:#F97583">AS</span><span style="color:#E1E4E8"> (</span></span>
+<span class="line"><span style="color:#F97583">    SELECT</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8"> </span></span>
+<span class="line"><span style="color:#F97583">    FROM</span><span style="color:#E1E4E8"> {{ref(</span><span style="color:#9ECBFF">'int_customers_orders'</span><span style="color:#E1E4E8">)}}</span></span>
+<span class="line"><span style="color:#E1E4E8">),</span></span>
+<span class="line"><span style="color:#E1E4E8">final </span><span style="color:#F97583">AS</span><span style="color:#E1E4E8"> (</span></span>
+<span class="line"><span style="color:#F97583">    SELECT</span><span style="color:#E1E4E8"> </span></span>
+<span class="line"><span style="color:#E1E4E8">        customer_unique_id, </span></span>
+<span class="line"><span style="color:#79B8FF">        COUNT</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">*</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">as</span><span style="color:#E1E4E8"> num_of_orders</span></span>
+<span class="line"><span style="color:#F97583">    FROM</span><span style="color:#E1E4E8"> customer_orders</span></span>
+<span class="line"><span style="color:#F97583">    GROUP BY</span><span style="color:#E1E4E8"> customer_unique_id</span></span>
+<span class="line"><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#F97583">SELECT</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8"> </span></span>
+<span class="line"><span style="color:#F97583">FROM</span><span style="color:#E1E4E8"> final</span></span></code></pre>
+<p><span class="text-accent">→</span> How did dbt help me spot this mistake? <br>
+It forced me to develop a deeper understanding of table grains to be able to develop the marts layer. I was not aware of the difference in the SQL query as I was writing it, nor was I copying and pasting. I had simply written the new query based on my newly formed understanding of grains. It was only after seeing the difference in the final value that I compared the two and understood the mistake I previously made.</p>
+<h2 id="what-the-analysis-found">What the Analysis found</h2>
+<ol>
+<li>
+<p>Splitting a payment is almost always about combining a voucher with another method. It does not signal financial difficulty. Only 1 order in 99K+ was split across two payment methods without a voucher.</p>
+</li>
+<li>
+<p>Order approval time varies significantly by payment type, with boleto payments taking the longest.</p>
+</li>
+<li>
+<p>Unhappy customers vent more in their reviews, with 1-star worded reviews being on average twice as long as 5-star worded reviews.</p>
+</li>
+<li>
+<p>Delivery status strongly drives satisfaction levels, with late deliveries scoring lower overall review scores versus early and on-time deliveries.</p>
+</li>
+<li>
+<p>A weak Q1 price dip pattern was observed across continuously purchased products, consistent across sellers, suggesting a market-level trend rather than individual seller behavior.</p>
+</li>
+<li>
+<p>All product categories have very close overall review scores, pointing to a null relationship between categories and satisfaction levels.</p>
+</li>
+</ol>
+<!-- ![Figure 3: A slide example from the PowerBI report, showing relation between text in reviews & review scores.](../../../public/images/olist-powerbi-report/04-reviews.png) -->
+<div class="my-12">
+<!-- Caption -->
+  <div class="text-center font-medium text-sm text-dim mt-2 leading-relaxed">
+    Power BI Dashboard Snapshots (click to navigate):
+  </div>
+  <!-- The Carousel -->
+  <div class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 [&#x26;::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+    <div class="snap-center shrink-0 w-[90%] md:w-[90%]">
+      <img src="/images/olist-powerbi-report/01-overview.png" alt="Power BI dashboard overview" class="rounded-lg border border-border w-full h-auto cursor-zoom-in">
+    </div>
+    <div class="snap-center shrink-0 w-[90%] md:w-[90%]">
+      <img src="/images/olist-powerbi-report/02-customers.png" alt="Power BI customers dashboard" class="rounded-lg border border-border w-full h-auto cursor-zoom-in">
+    </div>
+    <div class="snap-center shrink-0 w-[90%] md:w-[90%]">
+      <img src="/images/olist-powerbi-report/03-reviews.png" alt="Power BI reviews dashboard" class="rounded-lg border border-border w-full h-auto cursor-zoom-in">
+    </div>
+    <div class="snap-center shrink-0 w-[90%] md:w-[90%]">
+      <img src="/images/olist-powerbi-report/04-reviews.png" alt="Power BI reviews dashboard" class="rounded-lg border border-border w-full h-auto cursor-zoom-in">
+    </div>
+    <div class="snap-center shrink-0 w-[90%] md:w-[90%]">
+      <img src="/images/olist-powerbi-report/05-payments.png" alt="Power BI reviews dashboard" class="rounded-lg border border-border w-full h-auto cursor-zoom-in">
+    </div>
+    <div class="snap-center shrink-0 w-[90%] md:w-[90%]">
+      <img src="/images/olist-powerbi-report/06-payments.png" alt="Power BI reviews dashboard" class="rounded-lg border border-border w-full h-auto cursor-zoom-in">
+    </div>
+    <div class="snap-center shrink-0 w-[90%] md:w-[90%]">
+      <img src="/images/olist-powerbi-report/07-delivery.png" alt="Power BI reviews dashboard" class="rounded-lg border border-border w-full h-auto cursor-zoom-in">
+    </div>
+    <div class="snap-center shrink-0 w-[90%] md:w-[90%]">
+      <img src="/images/olist-powerbi-report/08-delivery&#x26;reviews.png" alt="Power BI reviews dashboard" class="rounded-lg border border-border w-full h-auto cursor-zoom-in">
+    </div>
+  </div>
+<h2 id="what-changed-between-the-two-phases">What Changed: Between the two phases</h2>
+<p>Phase 2 (dbt + DuckDB) introduced a lot of structure and reliability to the data flow and transformation layer. It also eased the relationships in Power BI, because dbt made me build those relationships manually in the mart layer instead of relying on the shape of the source schema.</p>
+<h2 id="what-id-do-differently">What I’d do differently</h2>
+<ol>
+<li>
+<p>Borrow the dbt structure from the start, even in the first MySQL version. By the dbt structure, I mean staging, testing, documentation, and lineage flow. This structure would help catch and reduce errors more efficiently.</p>
+</li>
+<li>
+<p>Cross-check calculated Power BI measures against queries in SQL as a double-check step. A two-minute sanity check on the number of distinct unique customer IDs could have caught the retention mistake.</p>
+</li>
+</ol>
+<h2 id="where-it-is-now">Where it is now</h2>
+<p>After finishing this project, I borrowed the dbt model and used it to build an orchestrated ELT pipeline, where I used Prefect for the orchestration, and Snowflake as the data warehouse. Read the case study <a href="https://nohakhaled.com/work/case-olist-prefect-dbt-snowflake">here</a></p>
+<h2 id="see-the-code">See the code</h2>
+<ul>
+<li><a href="https://github.com/NohaKhaled01/Olist_DataSet">View the original MySQL analysis on GitHub</a></li>
+<li><a href="https://github.com/NohaKhaled01/Olist_Dataset-dbtProject">View the dbt rebuild on GitHub</a></li>
+<li><a href="https://nohakhaled.com/work/case-olist-prefect-dbt-snowflake">View the orchestrated ELT pipeline project</a></li>
+</ul></div></div></article><!-- Table of Contents Sidebar (Hidden on mobile) --><!-- Table of Contents Sidebar --><aside class="hidden lg:block w-56 shrink-0 sticky top-40 ml-auto" data-astro-cid-pznzci7v><!-- Replaced the <p> tag with a button --><button id="scroll-to-top" class="group flex items-center gap-1.5 font-mono text-xs text-accent uppercase tracking-wider mb-4 font-semibold hover:text-onyx transition-colors cursor-pointer" data-astro-cid-pznzci7v>On this page</button><nav class="space-y-2 border-l border-border" data-astro-cid-pznzci7v><a href="#tldr" class="toc-link block transition-colors border-l border-transparent -ml-[1px] pl-4 text-sm text-dim hover:text-onyx font-medium" data-astro-cid-pznzci7v>TL;DR</a><a href="#the-problem-navigating-big-data-using-new-tools" class="toc-link block transition-colors border-l border-transparent -ml-[1px] pl-4 text-sm text-dim hover:text-onyx font-medium" data-astro-cid-pznzci7v>The Problem: Navigating big data using new tools</a><a href="#my-role--constraints" class="toc-link block transition-colors border-l border-transparent -ml-[1px] pl-4 text-sm text-dim hover:text-onyx font-medium" data-astro-cid-pznzci7v>My Role &amp; Constraints</a><a href="#approach--key-decisions" class="toc-link block transition-colors border-l border-transparent -ml-[1px] pl-4 text-sm text-dim hover:text-onyx font-medium" data-astro-cid-pznzci7v>Approach &amp; Key Decisions</a><a href="#phase-1-mysql--power-bi" class="toc-link block transition-colors border-l border-transparent -ml-[1px] pl-8 text-[13px] text-dim/80 hover:text-onyx" data-astro-cid-pznzci7v>Phase 1: MySQL + Power BI</a><a href="#phase-2-dbt-core--duckdb" class="toc-link block transition-colors border-l border-transparent -ml-[1px] pl-8 text-[13px] text-dim/80 hover:text-onyx" data-astro-cid-pznzci7v>Phase 2: dbt Core + DuckDB</a><a href="#customer-retention-how-dbt-caught-a-grain-error" class="toc-link block transition-colors border-l border-transparent -ml-[1px] pl-8 text-[13px] text-dim/80 hover:text-onyx" data-astro-cid-pznzci7v>Customer Retention: how dbt caught a grain error</a><a href="#what-the-analysis-found" class="toc-link block transition-colors border-l border-transparent -ml-[1px] pl-4 text-sm text-dim hover:text-onyx font-medium" data-astro-cid-pznzci7v>What the Analysis found</a><a href="#what-changed-between-the-two-phases" class="toc-link block transition-colors border-l border-transparent -ml-[1px] pl-4 text-sm text-dim hover:text-onyx font-medium" data-astro-cid-pznzci7v>What Changed: Between the two phases</a><a href="#what-id-do-differently" class="toc-link block transition-colors border-l border-transparent -ml-[1px] pl-4 text-sm text-dim hover:text-onyx font-medium" data-astro-cid-pznzci7v>What I’d do differently</a><a href="#where-it-is-now" class="toc-link block transition-colors border-l border-transparent -ml-[1px] pl-4 text-sm text-dim hover:text-onyx font-medium" data-astro-cid-pznzci7v>Where it is now</a><a href="#see-the-code" class="toc-link block transition-colors border-l border-transparent -ml-[1px] pl-4 text-sm text-dim hover:text-onyx font-medium" data-astro-cid-pznzci7v>See the code</a></nav></aside></div><div id="image-modal" class="fixed inset-0 z-[100] bg-base/95 backdrop-blur-md hidden items-center justify-center p-4 md:p-12 opacity-0 transition-opacity duration-300" data-astro-cid-pznzci7v><!-- Close Button --><button id="close-modal" class="absolute top-6 right-6 text-onyx hover:text-accent p-2 cursor-pointer transition-colors bg-surface/50 rounded-full backdrop-blur-sm z-10" aria-label="Close image" data-astro-cid-pznzci7v><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-pznzci7v><line x1="18" y1="6" x2="6" y2="18" data-astro-cid-pznzci7v></line><line x1="6" y1="6" x2="18" y2="18" data-astro-cid-pznzci7v></line></svg></button><!-- Previous Button --><button id="prev-image" class="absolute left-4 md:left-12 text-onyx hover:text-accent p-3 cursor-pointer transition-colors bg-surface/50 rounded-full backdrop-blur-sm z-10" aria-label="Previous image" data-astro-cid-pznzci7v><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-pznzci7v><polyline points="15 18 9 12 15 6" data-astro-cid-pznzci7v></polyline></svg></button><!-- Next Button --><button id="next-image" class="absolute right-4 md:right-12 text-onyx hover:text-accent p-3 cursor-pointer transition-colors bg-surface/50 rounded-full backdrop-blur-sm z-10" aria-label="Next image" data-astro-cid-pznzci7v><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-pznzci7v><polyline points="9 18 15 12 9 6" data-astro-cid-pznzci7v></polyline></svg></button><!-- The Zoomed Image --><img id="modal-image" src="" alt="Zoomed image" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl scale-95 transition-transform duration-300" data-astro-cid-pznzci7v></div><footer class="mt-32 pt-12 border-t border-border pb-12"><div class="text-center"><!-- Only show the CTA if we are NOT on the contact page --><h2 class="text-2xl font-display font-semibold text-onyx">Hiring, or have a messy data problem?</h2><div class="mt-6 flex items-center justify-center gap-6 text-sm font-medium"><button class="copy-email-btn group flex items-center gap-1 text-accent hover:text-onyx transition-colors cursor-pointer" data-email="noha@nohakhaled.com"><span class="email-text">noha@nohakhaled.com</span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-0 group-hover:opacity-100 transition-opacity"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button><a href="https://www.linkedin.com/in/nuha-khaled-mahmoud/" target="_blank" rel="noopener noreferrer" class="text-accent hover:text-onyx transition-colors">LinkedIn</a><a href="https://github.com/NohaKhaled01" target="_blank" rel="noopener noreferrer" class="text-accent hover:text-onyx transition-colors">GitHub</a></div><!-- The copyright text always shows. 
+         We adjust the margin slightly if the CTA is hidden so it doesn't look like it's floating too high --><p class="font-mono text-xs text-dim mt-12">© 2026 Noha Khaled. Built with Astro.</p></div></footer></main><!-- Unified Copy Email Script --><script type="module">document.addEventListener(`astro:page-load`,()=>{document.querySelectorAll(`.copy-email-btn`).forEach(e=>{e.addEventListener(`click`,async()=>{let t=e.getAttribute(`data-email`),n=e.querySelector(`.email-text`);if(n)try{await navigator.clipboard.writeText(t);let e=n.innerText;n.innerText=`Copied!`,setTimeout(()=>{n.innerText=e},2e3)}catch(e){console.error(`Failed to copy email: `,e),window.location.href=`mailto:${t}`}})})});</script></body></html><script type="module">document.addEventListener(`astro:page-load`,()=>{let e=Array.from(document.querySelectorAll(`.markdown-content img`)),t=document.getElementById(`image-modal`),n=document.getElementById(`modal-image`),r=document.getElementById(`close-modal`),i=document.getElementById(`prev-image`),a=document.getElementById(`next-image`),o=0;if(e.length>0&&t&&n){let s=t=>{o=t,n.src=e[o].src},c=e=>{s(e),t.classList.remove(`hidden`),t.classList.add(`flex`),setTimeout(()=>{t.classList.remove(`opacity-0`),n.classList.remove(`scale-95`),n.classList.add(`scale-100`)},10),document.body.style.overflow=`hidden`},l=()=>{t.classList.add(`opacity-0`),n.classList.add(`scale-95`),n.classList.remove(`scale-100`),setTimeout(()=>{t.classList.add(`hidden`),t.classList.remove(`flex`),document.body.style.overflow=``},300)},u=t=>{t&&t.stopPropagation(),o=(o+1)%e.length,s(o)},d=t=>{t&&t.stopPropagation(),o=(o-1+e.length)%e.length,s(o)};e.forEach((e,t)=>{e.addEventListener(`click`,()=>c(t))}),r.addEventListener(`click`,l),a?.addEventListener(`click`,u),i?.addEventListener(`click`,d),t.addEventListener(`click`,e=>{e.target===t&&l()}),document.addEventListener(`keydown`,e=>{t.classList.contains(`hidden`)||(e.key===`Escape`&&l(),e.key===`ArrowRight`&&u(),e.key===`ArrowLeft`&&d())})}document.querySelectorAll(`.markdown-content a`).forEach(e=>{let t=e.getAttribute(`href`);t&&(t.startsWith(`http`)||t.endsWith(`.pdf`))&&(e.setAttribute(`target`,`_blank`),e.setAttribute(`rel`,`noopener noreferrer`))});let s=document.querySelectorAll(`.toc-link`),c=Array.from(document.querySelectorAll(`.markdown-content h2, .markdown-content h3`)),l=document.getElementById(`scroll-to-top`);if(l&&l.addEventListener(`click`,()=>{window.scrollTo({top:0,behavior:`smooth`})}),s.length>0&&c.length>0){let e=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting){s.forEach(e=>e.classList.remove(`active`));let t=e.target.id,n=document.querySelector(`.toc-link[href="#${t}"]`);n&&n.classList.add(`active`)}})},{root:null,rootMargin:`0px 0px -80% 0px`,threshold:0});c.forEach(t=>e.observe(t)),window.addEventListener(`scroll`,()=>{if(window.scrollY<100)s.forEach(e=>e.classList.remove(`active`));else if(window.innerHeight+window.scrollY>=document.body.offsetHeight-10){s.forEach(e=>e.classList.remove(`active`));let e=c[c.length-1].id,t=document.querySelector(`.toc-link[href="#${e}"]`);t&&t.classList.add(`active`)}})}});</script>

@@ -1,0 +1,1 @@
+{"name":"absolute-aperture","compatibilityDate":"2026-12-16","compatibilityFlags":["global_fetch_strictly_public"],"observability":{"enabled":true},"env":{"ASSETS":{"type":"assets"},"SESSION":{"type":"kv"},"IMAGES":{"type":"images"}}}
